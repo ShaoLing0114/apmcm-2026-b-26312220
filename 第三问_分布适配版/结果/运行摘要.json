@@ -1,0 +1,28 @@
+{
+  "total_frames": 13589,
+  "input_features": 51,
+  "support_features": 17,
+  "final_policy": {
+    "alphas": [
+      10.0,
+      10.0
+    ],
+    "taus": [
+      4.0,
+      4.0
+    ],
+    "modes": [
+      "residual",
+      "residual"
+    ]
+  },
+  "horizons": [
+    0,
+    10,
+    20,
+    30,
+    40
+  ],
+  "sample_interval_s": 0.5,
+  "provenance": "Existing heats reused for iterative model development; nested selection excludes each test heat from parameter fitting."
+}

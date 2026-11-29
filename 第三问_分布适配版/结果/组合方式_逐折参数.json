@@ -1,0 +1,2562 @@
+[
+  {
+    "outer_test": 1,
+    "arm": "合训",
+    "gas": "CO2",
+    "structure": "residual",
+    "alpha": 10.0,
+    "tau_s": 2.0,
+    "inner": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      2,
+      3,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 1,
+    "arm": "合训",
+    "gas": "CO",
+    "structure": "residual",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      2,
+      3,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 1,
+    "arm": "单炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      2,
+      3,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 1,
+    "arm": "单炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 0.0,
+    "inner": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      2,
+      3,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 1,
+    "arm": "相似炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      2,
+      3,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 1,
+    "arm": "相似炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 0.0,
+    "inner": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      2,
+      3,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 1,
+    "arm": "分组迁移",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      2,
+      3,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 1,
+    "arm": "分组迁移",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      2,
+      3,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 2,
+    "arm": "合训",
+    "gas": "CO2",
+    "structure": "residual",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      3,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 2,
+    "arm": "合训",
+    "gas": "CO",
+    "structure": "residual",
+    "alpha": 0.1,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      3,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 2,
+    "arm": "单炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      3,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 2,
+    "arm": "单炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 0.0,
+    "inner": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      3,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 2,
+    "arm": "相似炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      3,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 2,
+    "arm": "相似炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 0.0,
+    "inner": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      3,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 2,
+    "arm": "分组迁移",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      3,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 2,
+    "arm": "分组迁移",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      3,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 3,
+    "arm": "合训",
+    "gas": "CO2",
+    "structure": "residual",
+    "alpha": 1.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      2,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 3,
+    "arm": "合训",
+    "gas": "CO",
+    "structure": "residual",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      2,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 3,
+    "arm": "单炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      2,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 3,
+    "arm": "单炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 0.0,
+    "inner": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      2,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 3,
+    "arm": "相似炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      2,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 3,
+    "arm": "相似炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 0.0,
+    "inner": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      2,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 3,
+    "arm": "分组迁移",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      2,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 3,
+    "arm": "分组迁移",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      2,
+      4
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 4,
+    "arm": "合训",
+    "gas": "CO2",
+    "structure": "residual",
+    "alpha": 1.0,
+    "tau_s": 2.0,
+    "inner": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      2,
+      3
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 4,
+    "arm": "合训",
+    "gas": "CO",
+    "structure": "residual",
+    "alpha": 1.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      2,
+      3
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 4,
+    "arm": "单炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      2,
+      3
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 4,
+    "arm": "单炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 0.0,
+    "inner": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      2,
+      3
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 4,
+    "arm": "相似炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 2.0,
+    "inner": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      2,
+      3
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 4,
+    "arm": "相似炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 0.0,
+    "inner": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      2,
+      3
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 4,
+    "arm": "分组迁移",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      2,
+      3
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 4,
+    "arm": "分组迁移",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      1,
+      2,
+      3
+    ],
+    "group_source": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "outer_test": 5,
+    "arm": "合训",
+    "gas": "CO2",
+    "structure": "residual",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 5,
+    "arm": "合训",
+    "gas": "CO",
+    "structure": "residual",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 5,
+    "arm": "单炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 5,
+    "arm": "单炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 0.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 5,
+    "arm": "相似炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 5,
+    "arm": "相似炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 0.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 5,
+    "arm": "分组迁移",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 5,
+    "arm": "分组迁移",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 1.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 6,
+    "arm": "合训",
+    "gas": "CO2",
+    "structure": "residual",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 6,
+    "arm": "合训",
+    "gas": "CO",
+    "structure": "residual",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 6,
+    "arm": "单炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 6,
+    "arm": "单炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 0.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 6,
+    "arm": "相似炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 6,
+    "arm": "相似炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 0.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 6,
+    "arm": "分组迁移",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 6,
+    "arm": "分组迁移",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 1.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 7,
+    "arm": "合训",
+    "gas": "CO2",
+    "structure": "residual",
+    "alpha": 1.0,
+    "tau_s": 2.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 7,
+    "arm": "合训",
+    "gas": "CO",
+    "structure": "residual",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 7,
+    "arm": "单炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 7,
+    "arm": "单炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 2.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 7,
+    "arm": "相似炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 7,
+    "arm": "相似炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 0.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 7,
+    "arm": "分组迁移",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 7,
+    "arm": "分组迁移",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 1.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      8,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 8,
+    "arm": "合训",
+    "gas": "CO2",
+    "structure": "residual",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 8,
+    "arm": "合训",
+    "gas": "CO",
+    "structure": "residual",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 8,
+    "arm": "单炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 8,
+    "arm": "单炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 8,
+    "arm": "相似炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 8,
+    "arm": "相似炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 0.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 8,
+    "arm": "分组迁移",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 8,
+    "arm": "分组迁移",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 1.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 9,
+    "arm": "合训",
+    "gas": "CO2",
+    "structure": "residual",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 9,
+    "arm": "合训",
+    "gas": "CO",
+    "structure": "residual",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 9,
+    "arm": "单炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 9,
+    "arm": "单炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 9,
+    "arm": "相似炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 9,
+    "arm": "相似炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 9,
+    "arm": "分组迁移",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 9,
+    "arm": "分组迁移",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 1.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 10,
+    "arm": "合训",
+    "gas": "CO2",
+    "structure": "residual",
+    "alpha": 10.0,
+    "tau_s": 2.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 10,
+    "arm": "合训",
+    "gas": "CO",
+    "structure": "residual",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 10,
+    "arm": "单炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 10,
+    "arm": "单炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 2.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 10,
+    "arm": "相似炉集成",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 10.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 10,
+    "arm": "相似炉集成",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 0.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 10,
+    "arm": "分组迁移",
+    "gas": "CO2",
+    "structure": "direct",
+    "alpha": 0.1,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "outer_test": 10,
+    "arm": "分组迁移",
+    "gas": "CO",
+    "structure": "direct",
+    "alpha": 1.0,
+    "tau_s": 4.0,
+    "inner": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "group_inner": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "group_source": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+]
