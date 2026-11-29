@@ -1,0 +1,23 @@
+{
+  "rows": 1479,
+  "columns": 2051,
+  "same_sequence_spectra_oxygen": true,
+  "changed_columns": [
+    "CO2",
+    "CO"
+  ],
+  "changed_cells": [
+    1479,
+    1384
+  ],
+  "gas_range": [
+    [
+      0.06,
+      21.74
+    ],
+    [
+      0.0,
+      59.04
+    ]
+  ]
+}
