@@ -1,0 +1,17 @@
+\begin{table}[!ht]
+\centering
+\footnotesize
+\caption{Combination strategies at a 20 s horizon (ten-heat macro average).}
+\label{tab:q3arms}
+\begin{tabular}{ccc}
+\toprule
+Strategy & CO$_2$ MAE & CO MAE \\
+\midrule
+Pooled (all training heats) & 2.02 & 6.09 \\
+Per-heat ensemble & 4.00 & 15.80 \\
+Similarity-weighted ensemble & 3.98 & 15.12 \\
+Group transfer & 4.48 & 16.72 \\
+\bottomrule
+\end{tabular}
+\par\vspace{1pt}{\footnotesize MAE in m$^3$/s. `Group transfer' trains on one heat family (6B or 6C) and tests on the other.}
+\end{table}

@@ -1,0 +1,25 @@
+\begin{table}[!ht]
+\centering
+\footnotesize
+\caption{Q1 screening results and leave-point-out reconstruction error (5000 hidden points per heat).}
+\label{tab:q1}
+\begin{tabular}{ccccccc}
+\toprule
+Att. & Repaired & Saturated & MAE$_{\rm bil}$ & $R^2_{\rm bil}$ & MAE$_{\rm lq}$ & $R^2_{\rm lq}$ \\
+\midrule
+1 & 1 & 0 & 977 & 0.820 & 612 & 0.929 \\
+2 & 0 & 13 & 1608 & 0.831 & 1034 & 0.929 \\
+3 & 0 & 0 & 1348 & 0.799 & 876 & 0.917 \\
+4 & 1 & 10 & 1404 & 0.813 & 868 & 0.923 \\
+5 & 0 & 4168 & 2939 & 0.746 & 1689 & 0.918 \\
+6 & 1 & 5805 & 3415 & 0.548 & 2076 & 0.837 \\
+7 & 2 & 100 & 2072 & 0.856 & 1209 & 0.955 \\
+8 & 0 & 326 & 2314 & 0.819 & 1312 & 0.940 \\
+9 & 0 & 2110 & 2457 & 0.760 & 1456 & 0.910 \\
+10 & 0 & 2273 & 2265 & 0.835 & 1314 & 0.943 \\
+\midrule
+Mean & 5 & 14805 & 2080 & 0.783 & 1245 & 0.920 \\
+\bottomrule
+\end{tabular}
+\par\vspace{1pt}{\footnotesize MAE in W/cm$^2$. Saturated readings (65535) are flagged and retained. `bil' is bilinear interpolation, `lq' the local quadratic surface.}
+\end{table}

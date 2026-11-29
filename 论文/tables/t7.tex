@@ -1,0 +1,20 @@
+\begin{table}[!ht]
+\centering
+\footnotesize
+\caption{Accuracy of the proposed predictor as a function of the forecast horizon (ten-heat macro average).}
+\label{tab:q3horizon}
+\begin{tabular}{ccccccc}
+\toprule
+Gas & Metric & $\tau=0$ & $\tau=10$ & $\tau=20$ & $\tau=30$ & $\tau=40$ \\
+\midrule
+CO$_2$ & MAE & 1.90 & 1.94 & 2.02 & 2.11 & 2.23 \\
+CO$_2$ & RMSE & 2.52 & 2.62 & 2.78 & 2.92 & 3.11 \\
+CO$_2$ & $R^2$ & 0.722 & 0.671 & 0.576 & 0.498 & 0.434 \\
+\midrule
+CO & MAE & 5.79 & 5.95 & 6.12 & 6.34 & 6.76 \\
+CO & RMSE & 7.71 & 7.95 & 8.15 & 8.44 & 9.03 \\
+CO & $R^2$ & 0.798 & 0.781 & 0.760 & 0.729 & 0.671 \\
+\bottomrule
+\end{tabular}
+\par\vspace{1pt}{\footnotesize MAE and RMSE in m$^3$/s. All ten heats are scored with equal heat weights.}
+\end{table}

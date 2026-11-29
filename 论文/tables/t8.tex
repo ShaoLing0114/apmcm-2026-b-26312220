@@ -1,0 +1,18 @@
+\begin{table}[!ht]
+\centering
+\footnotesize
+\caption{Ablation and baseline comparison at a 20 s horizon (ten-heat macro average).}
+\label{tab:q3models}
+\begin{tabular}{ccccc}
+\toprule
+Model & CO$_2$ MAE & CO$_2$ $R^2$ & CO MAE & CO $R^2$ \\
+\midrule
+Proposed (similar-heat selection) & 2.02 & 0.576 & 6.12 & 0.760 \\
+Uniform hyper-parameters & 2.02 & 0.583 & 6.09 & 0.766 \\
+No output smoothing & 2.05 & 0.588 & 6.17 & 0.761 \\
+Stage-residual regression & 2.04 & 0.582 & 6.13 & 0.759 \\
+Time-only baseline & 2.62 & 0.037 & 6.37 & 0.682 \\
+\bottomrule
+\end{tabular}
+\par\vspace{1pt}{\footnotesize MAE in m$^3$/s. All models use the same ten-heat leave-one-out splits. The time-only baseline omits spectral predictors; the stage-residual comparator is refitted.}
+\end{table}
