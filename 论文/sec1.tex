@@ -1,0 +1,35 @@
+\section{Introduction}
+
+\subsection{Background and Motivation}
+
+Converter steelmaking is one of the principal routes for producing high-quality steel in integrated steelworks \cite{worldsteel2024,turkdogan1996}. A supersonic oxygen jet is injected into a molten iron bath through a lance. Carbon, silicon, manganese, phosphorus, and sulphur are oxidised and removed, thereby adjusting bath composition and temperature to meet end-point requirements \cite{jalkanen2014}. Because the converter operates under high-temperature, highly reactive, and relatively enclosed conditions, direct measurements of the molten-bath state are extremely limited. Operational decisions therefore rely largely on indirect measurements and the experience of operating personnel.
+
+Two complementary measurement modalities are available. A USB4000 spectrometer at the converter mouth records flame radiation across 2,047 wavelength channels spanning approximately 340--1,028 nm at 0.5 s intervals. The flame spectrum provides an optical representation of reactions within the molten bath and responds rapidly to changes in lance flow, slag conditions, and decarburisation rate. A Raman flue-gas analyser at the duct bend records CO$_2$ and CO at the same sampling frequency, but the gas must travel through a pipeline before reaching the probe. The recorded gas signals therefore represent reactions that occurred several seconds earlier, and the transport delay varies with gas velocity.
+
+Flame spectra are available in real time but are high-dimensional, noisy, and difficult to calibrate. Flue-gas measurements are lower-dimensional and physically interpretable, but delayed and costly to maintain. A model that learns the mapping from instantaneous flame spectra to subsequent gas signals could reduce reliance on continuous physical sampling and provide the controller with earlier information. This requires a continuous representation of raw measurements, quantitative delay characterisation, and a predictor that never uses future information.
+
+\subsection{Related Work and the Research Gap}
+
+Conventional flame-spectrum monitoring typically extracts line or band intensities, reduces dimensionality, and regresses the resulting features against end-point carbon content or temperature. Many models are trained within a single campaign and evaluated through random frame-level splits. Such protocols can overstate generalisation because frames from the same heat are strongly correlated and initial brightness and spectral shape vary across heats. In this dataset, initial logarithmic total intensity ranges from 9.59 to 12.06, corresponding to an approximately twelvefold difference in linear intensity \cite{an2026bof,wang2020review}. Attention-based aggregation has recently been used for off-gas profile forecasting \cite{xie2024attention}, while adaptive soft sensors with kernel approximations have been developed for batch processes \cite{zhao2024adaptive}.
+
+Flue-gas analysis has long been used in converter control, often by integrating CO and CO$_2$ and relating carbon removal to oxygen blowing under an assumed fixed transport delay. The present problem states that the delay decreases as lance flow increases. Identifying this relationship from operational data is difficult because the gas signal is also shaped by reaction kinetics, lance flow is rarely varied under controlled conditions, and delay is observable only when sufficiently distinct flow changes occur \cite{qian2023metallurgical,kattenbelt2008dynamic}.
+
+The research gap is the lack of an integrated, causally valid framework connecting flame spectra with delayed flue-gas signals. This work links validated spectral reconstruction, evidence-based delay estimation, and heat-wise causal prediction, evaluating each component on held-out data.
+
+\subsection{Main Contributions}
+
+\begin{enumerate}[leftmargin=2.2em,itemsep=2pt]
+\item \textbf{Validated spectral reconstruction.} A two-stage robust screen distinguishes isolated spikes from genuine emission lines and saturation. A local quadratic surface reconstructs the spectrum between measured nodes; the mean $R^2$ rises from 0.783 to 0.920 against bilinear interpolation.
+\item \textbf{Continuous process-signal representation.} Cumulative oxygen, lance flow, CO$_2$ and CO flow, and cumulative emissions are reconstructed with shape-preserving interpolation. The integral of reconstructed lance flow closes against the reconstructed oxygen increment within $10^{-8}$ m$^3$.
+\item \textbf{Evidence-based delay estimation.} Lance-flow changes are matched to shifted gas changes using correlation, margin, window-stability, and extended-search checks. Uncertainty is explicitly reported.
+\item \textbf{Causal leave-one-heat-out prediction.} Under ten-heat leave-one-heat-out validation, the 20 s MAEs are 2.02 m$^3$/s for CO$_2$ and 6.12 m$^3$/s for CO ($R^2$ 0.576 and 0.760), 22.8\% and 3.8\% lower than the time-only baseline. At 40 s, MAEs are 2.23 and 6.76 m$^3$/s. Pooled training outperforms per-heat ensembles. Uniform and similarity-weighted selection have similar mean errors, while Heat 1 has the largest 20 s errors.
+\end{enumerate}
+
+Figure~\ref{fig:framework} presents the overall workflow. Section~\ref{sec:data} describes the data and tasks; Section~\ref{sec:assume} lists the assumptions; Sections~\ref{sec:q1}--\ref{sec:q3} develop the three models; Section~\ref{sec:eval} evaluates the framework; Section~\ref{sec:concl} concludes.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{framework_minimal.png}
+\caption{Overall workflow of the proposed dual-modal framework.}
+\label{fig:framework}
+\end{figure}

@@ -1,0 +1,59 @@
+% !Mode:: "TeX:UTF-8"
+\documentclass{apmcmthesis}
+
+\usepackage{url}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\makeatletter
+\def\UrlBreaks{\do\/\do\-}
+\makeatother
+
+\graphicspath{{figures/}}
+
+\tihao{B}
+\baominghao{apmcm26312220}
+\renewcommand{\team}{Team apmcm26312220}
+
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+
+\pagestyle{frontmatterstyle}
+
+\input{abstract}
+
+\newpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\newpage
+\pagestyle{mainmatterstyle}
+\setcounter{page}{1}
+
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\input{sec6}
+\input{sec7}
+\input{sec8}
+
+\input{appendix}
+
+\end{document}

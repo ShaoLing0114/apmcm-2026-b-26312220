@@ -1,0 +1,107 @@
+\section{Question 1: Continuous Spectral-Field Reconstruction}
+\label{sec:q1}
+
+\subsection{Reading the Spectral Grid}
+
+Each attachment is read using its own wavelength vector. Sample indices must be consecutive, wavelengths strictly increasing, and intensities finite and non-negative. The temporal coordinate is $t_k=0.5(k-1)$ s. The raw matrix $I\in\mathbb{R}^{n_t\times n_\lambda}$ has $n_t\approx1{,}400$ and $n_\lambda=2{,}047$, and contains isolated spikes, genuine bright lines, and saturation plateaus.
+
+\subsection{Two-Stage Robust Screening}
+
+\subsubsection{Four-Neighbour Isolation}
+
+For an interior observation $(i,j)$, let $\mathcal{N}_4(i,j)$ be its four direct neighbours in time and wavelength. A high-spike candidate satisfies
+\begin{equation}
+I_{ij}-\max_{k\in\mathcal{N}_4(i,j)}I_k
+>
+\max\left\{150,\;0.35\max_{k\in\mathcal{N}_4(i,j)}I_k\right\},
+\label{eq:high}
+\end{equation}
+and a low-spike candidate satisfies
+\begin{equation}
+\min_{k\in\mathcal{N}_4(i,j)}I_k-I_{ij}
+>
+\max\left\{150,\;0.35\min_{k\in\mathcal{N}_4(i,j)}I_k\right\}.
+\label{eq:low}
+\end{equation}
+The absolute threshold of 150 W/cm$^2$ protects low-intensity regions from detector noise, while the relative threshold identifies large deviations without indiscriminately removing plausible spectral peaks. Boundary rows and columns are excluded because their one-sided neighbourhoods are insufficient.
+
+\subsubsection{Bidirectional Local-Median Verification}
+
+A Stage~1 candidate is accepted only if it is anomalous independently along both temporal and wavelength dimensions. For direction $d\in\{t,\lambda\}$, local median $m^{(d)}_{ij}$ and robust dispersion $s^{(d)}_{ij}$ are calculated from the four observations at offsets $\pm1$ and $\pm2$. The candidate must satisfy
+\begin{equation}
+\left|I_{ij}-m^{(d)}_{ij}\right|
+>
+\max\left\{150,\;0.45m^{(d)}_{ij},\;6s^{(d)}_{ij}\right\}
+\label{eq:verify}
+\end{equation}
+for both $d=t$ and $d=\lambda$, with the same sign of deviation. The factor 1.4826 converts MAD to a Gaussian-equivalent standard-deviation estimate \cite{rousseeuw1993}. A six-MAD threshold is deliberately conservative: supported emission lines are retained, while isolated spikes are rejected. Saturated observations are excluded from screening, retained in a separate mask, and never replaced. Candidates adjacent to saturation are also rejected.
+
+\subsubsection{Outlier Repair}
+
+Accepted candidates are repaired simultaneously. If at least two direct neighbours are valid, the replacement is their median:
+\begin{equation}
+\tilde I_{ij}=\operatorname{median}\left\{I_k:k\in\mathcal{N}_4(i,j),\;k\ \text{is valid}\right\}.
+\label{eq:repair}
+\end{equation}
+Otherwise, the original reading is retained and marked unresolved. Only five readings are replaced across the dataset. The largest correction occurs in Attachment~1 at 512.659 nm and 14.5 s, where 1,767 W/cm$^2$ is replaced by 523.5 W/cm$^2$. Four further corrections occur in Attachments~4, 6, and 7. By contrast, 14,805 readings are flagged as saturated, including 4,168 in Attachment~5 and 5,805 in Attachment~6.
+
+Figure~\ref{fig:q1clean} shows the isolated spike at 512.659 nm. The temporal profile returns to its local level after repair. A genuine emission line reaching 62,398 W/cm$^2$ is retained because neighbouring channels and frames support it.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{q1_cleaning.png}
+\caption{Example of the spectral screen in Attachment~1. (a) Raw readings around the spike at $t=14.5$ s and $\lambda=512.659$ nm. (b) The same window after screening. (c) Time trace at the repaired wavelength.}
+\label{fig:q1clean}
+\end{figure}
+
+\subsection{Continuous Spectral Reconstruction}
+
+\subsubsection{Bilinear Interpolation Baseline}
+
+The simplest continuous reconstruction is bilinear interpolation within each grid cell:
+\begin{equation}
+I(t,\lambda)=(1-a)(1-b)I_{ij}+a(1-b)I_{i+1,j}+(1-a)bI_{i,j+1}+abI_{i+1,j+1},
+\label{eq:bilinear}
+\end{equation}
+where $a=(t-t_i)/(t_{i+1}-t_i)$ and $b=(\lambda-\lambda_j)/(\lambda_{j+1}-\lambda_j)$. The method is continuous and exactly interpolates grid nodes, but each cell is treated independently, so noise can propagate across the cell and narrow lines become piecewise-linear ridges.
+
+\subsubsection{Local Quadratic Surface}
+
+A local quadratic regression is used to suppress noise while preserving local curvature \cite{garcia2010robust,schmid2022savitzky}. For each target node $(i,j)$, a $5\times5$ neighbourhood is defined, with normalised offsets $u=(q-j)/2$ and $v=(p-i)/2$. The fitted surface is
+\begin{equation}
+f_{\beta}(u,v)=\beta_0+\beta_1u+\beta_2v+\beta_3u^2+\beta_4uv+\beta_5v^2.
+\label{eq:quad}
+\end{equation}
+Weighted least squares is used, excluding the target observation:
+\begin{equation}
+\hat{\boldsymbol\beta}
+=
+\arg\min_{\boldsymbol\beta}
+\sum_{(p,q)\in\mathcal{W}_{ij}\setminus\{(i,j)\}}
+\omega_{pq}\left[I_{pq}-f_{\boldsymbol\beta}(u_{pq},v_{pq})\right]^2,
+\label{eq:wls}
+\end{equation}
+with weights $\omega_{pq}=\exp\left[-(u_{pq}^2+v_{pq}^2)/(2\sigma^2)\right]$ and $\sigma=0.9$. The reconstructed value is $\tilde I_{ij}=\hat\beta_0$. Because the centre observation is excluded, the estimate cannot simply reproduce its measurement noise. The operation is equivalent to a fixed $5\times5$ convolution kernel $K$:
+\begin{equation}
+\tilde I_{ij}=\sum_{p,q}K_{p-i,q-j}I_{pq},\qquad
+\sum_{p,q}K_{p,q}=1,\qquad K_{0,0}=0.
+\label{eq:kernel}
+\end{equation}
+The kernel contains negative corner weights and zero weight at the centre. One convolution per heat is sufficient. Between measured nodes, the reconstructed values are interpolated using the bilinear formula. The reconstructed-field standard deviation is 96.4\% of the raw-data standard deviation. For Attachment~2, the global maximum decreases from 65,535 to 55,828 W/cm$^2$. This is the trade-off between noise suppression and attenuation of narrow emission peaks. The saturation mask remains independent and is excluded from Question~3 features.
+
+\subsection{Leave-Point-Out Validation}
+
+For each heat, 5,000 interior observations are randomly withheld, excluding repaired or saturated readings. Bilinear interpolation uses the four cell corners; the quadratic method uses the 24 non-central observations in the $5\times5$ neighbourhood. Identical withheld points and random seeds are used for both methods. The metrics are
+\begin{equation}
+\mathrm{MAE}=\frac1n\sum_{k=1}^n\left|\hat I_k-I_k\right|,
+\qquad
+R^2=1-\frac{\sum_{k=1}^n(\hat I_k-I_k)^2}{\sum_{k=1}^n(I_k-\bar I)^2}.
+\label{eq:metrics}
+\end{equation}
+Bilinear interpolation achieves mean MAE 2,080 W/cm$^2$ and mean $R^2$ 0.783. The local quadratic surface reduces MAE to 1,245 W/cm$^2$ (40.1\% lower) and increases $R^2$ to 0.920. The improvement occurs across all ten heats. Attachment~6 shows the largest $R^2$ gain, from 0.548 to 0.837; Attachment~7 reaches $R^2=0.955$.
+
+The quadratic reconstruction produces a more concentrated parity distribution at high intensities. At low intensities, detector noise contributes to comparable dispersion. Two limitations remain: validation is at measured nodes rather than arbitrary intermediate wavelengths, and selecting validation points after screening cannot independently quantify screening bias.
+
+\subsection{Three-Dimensional Spectral-Field Visualisation}
+
+Each reconstructed field is evaluated on a display grid of 150 temporal points and 230 wavelength points. Attachment~1 is a low-brightness, 739 s heat with mean intensity about 4,059 W/cm$^2$ and a prominent line at 768.27 nm reaching 62,398 W/cm$^2$. Attachment~5 is a short, high-brightness heat lasting 387 s, with mean intensity about 10,694 W/cm$^2$ and an extended saturated region. Other heats show gradual brightening, relative stability, or a decline after an early maximum. The ten surfaces are retained in Appendix~A.

@@ -1,0 +1,123 @@
+\section{Question 2: Process-Signal Reconstruction, Oxygen--Emission Coupling, and Delay}
+\label{sec:q2}
+
+\subsection{Cleaning the Recorded Signals}
+
+The final three columns contain cumulative oxygen volume, CO$_2$ flow rate, and CO flow rate at 0.5 s intervals. The cleaning procedure distinguishes isolated deviations that return to the previous level from sustained changes representing actual process behaviour.
+
+\subsubsection{Cumulative Oxygen}
+
+Cumulative oxygen is non-decreasing. Repeated-value sequences lasting no more than three samples are treated as potential short anomalies only when the preceding value is no greater than the following value and the repeated value lies outside the interval defined by them. Such sequences are linearly interpolated. Sustained abrupt changes are retained; 13 are flagged in Attachments~5--7.
+
+\subsubsection{Flue-Gas Signals}
+
+CO$_2$ and CO flow rates are non-negative and may remain at zero during the initial blow. A sequence of up to three samples is a candidate anomaly only if it is sufficiently far from both recording boundaries, deviates in the same direction from the levels before and after it, and satisfies the robust threshold
+\begin{equation}
+\min\left\{|c-m_L|,\;|c-m_R|\right\}
+>
+\max\left\{0.45,\;0.12\max(m,1),\;6\hat\sigma\right\},
+\label{eq:gasclean}
+\end{equation}
+where $m_L$ and $m_R$ are the neighbouring levels, $m$ is the local median, and $\hat\sigma=1.4826\,\mathrm{MAD}$ is estimated from ten observations on each side. No gas measurement satisfies this criterion, so all gas signals are retained unchanged. The supplemented Heat 1 also passes these checks and is included in gas scoring.
+
+\subsection{Continuous Signal Reconstruction}
+
+\subsubsection{Lance Flow from Cumulative Oxygen}
+
+The cumulative oxygen series is smoothed before differentiation because direct differentiation of rounded measurements can create alternating zero and excessive flow estimates. The series is extended at both ends using five seconds of average slope, smoothed with a Gaussian kernel of $\sigma=3$ s, and sampled at 5 s intervals. Anchor points are projected onto a non-decreasing sequence and connected using PCHIP \cite{fritsch1980}:
+\begin{equation}
+V_h(t)=\mathrm{PCHIP}\left\{(t_m,V_m)\right\},\qquad
+V_h(0)=V(0),\qquad V_h(T)=V(T).
+\label{eq:pchip}
+\end{equation}
+Lance flow is the derivative
+\begin{equation}
+Q(t)=\frac{\mathrm{d}V_h(t)}{\mathrm{d}t}.
+\label{eq:flow}
+\end{equation}
+Monotonicity ensures $Q(t)\ge0$. Fixed endpoints ensure that integrated flow reproduces the recorded oxygen increment, subject to smoothing error. The integral of $Q(t)$ closes against the reconstructed oxygen increment within $10^{-8}$ m$^3$. This numerical identity is distinct from the pointwise smoothing discrepancy relative to the recorded oxygen series.
+
+\subsubsection{Flue-Gas Flow and Cumulative Emissions}
+
+The cleaned CO$_2$ and CO flow rates are reconstructed using PCHIP on the complete 0.5 s grid. Cumulative emissions are integrated from zero:
+\begin{equation}
+E_g(t)=\int_0^t c_g(s)\,\mathrm{d}s,\qquad g\in\{\mathrm{CO_2},\mathrm{CO}\}.
+\label{eq:emission}
+\end{equation}
+The six reconstructed signals are cumulative oxygen, lance flow, CO$_2$ flow, CO flow, cumulative CO$_2$, and cumulative CO. Figure~\ref{fig:q2signals} shows the six signals for Attachment~2. Lance flow begins near 2.2 m$^3$/s, rises to about 5 m$^3$/s in the first minute, and then fluctuates between 4 and 7.5 m$^3$/s. CO$_2$ peaks near 23 m$^3$/s around 250 s before settling near 14 m$^3$/s. CO remains near zero for about 200 s, then rises to roughly 50 m$^3$/s.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{q2_signals_02.png}
+\caption{Reconstructed process signals for Attachment~2: cumulative oxygen, lance flow, CO$_2$ flow, CO flow, cumulative CO$_2$, and cumulative CO.}
+\label{fig:q2signals}
+\end{figure}
+
+\subsection{Oxygen--Emission Relationship}
+
+\subsubsection{Band-Wise Emission Increments}
+
+Cumulative oxygen is divided into successive 500 m$^3$ intervals. Let $t_b$ be the time at which cumulative oxygen reaches $b\times500$ m$^3$. Gas volume produced per 100 m$^3$ of oxygen in interval $b$ is
+\begin{equation}
+\Delta E_g^{(b)}
+=
+\frac{100}{500}\left[E_g(t_{b+1})-E_g(t_b)\right].
+\label{eq:band}
+\end{equation}
+Increments are calculated separately for each heat and summarised by cross-heat medians and interquartile ranges.
+
+\subsubsection{Results and Interpretation}
+
+Across all ten heats, the first 500 m$^3$ oxygen band has median CO$_2$ and CO yields of 161.4 and 25.1 m$^3$ per 100 m$^3$ oxygen. In the 500--1,000 m$^3$ band they are 409.8 and 208.5. CO$_2$ yield falls to 249.9 in the 2,500--3,000 m$^3$ band; CO reaches 877.4 in the 1,500--2,000 m$^3$ band. Heat 1 contributes 9,350.40 m$^3$ CO$_2$ and 24,869.075 m$^3$ CO over its 739 s record. It adds two candidate event--gas pairs, neither of which passes the delay checks.
+
+This pattern is consistent with the decarburisation sequence in converter steelmaking. Figure~\ref{fig:q2relation} summarises the oxygen--emission relationship across the ten heats. Early oxygen is consumed in oxidation of silicon, manganese, and carbon; later, as bath carbon content and slag oxidation state evolve, CO becomes the dominant gaseous carbon carrier. Absolute emission values should not be interpreted as stoichiometric ratios because analyser conditions and air ingress may affect the measured volumetric flow.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{q2_relation.png}
+\caption{Oxygen-consumption and flue-gas emission relationships across the ten heats.}
+\label{fig:q2relation}
+\end{figure}
+
+\subsection{Transport Delays Under Different Lance Flow Rates}
+
+\subsubsection{Event Detection}
+
+The lance-flow signal is smoothed with a Gaussian kernel of $\sigma=2.5$ s, and its change over a symmetric 14 s window is calculated. Local maxima of absolute flow change are retained when prominence is at least 0.52 and height at least 0.72. Events are separated by at least 28 s and lie at least 44 s from recording boundaries. The median flow 4--11 s before and after each event must differ by at least 0.62 m$^3$/s. This yields 44 candidate events per gas, or 88 event--gas pairs.
+
+\subsubsection{Windowed Alignment}
+
+For signal $x(t)$, define $\Delta_h x(t)=\bar x(t+2)-\bar x(t-2)$, where $\bar x$ is smoothed with $\sigma=2.5$ s. For an event at $t_e$, the correlation between lance-flow change and shifted gas change is
+\begin{equation}
+\rho(\ell)=
+\operatorname{Corr}\left[\Delta_h Q(s),\;\Delta_h c_g(s+\ell)\right],
+\qquad \ell\in[-40,40]\ \mathrm{s}.
+\label{eq:corr}
+\end{equation}
+Absolute correlation is used because a flow increase may increase or decrease gas flow depending on reaction phase. A selected positive shift must satisfy four checks: $|\rho|\ge0.70$; a margin of at least 0.06 over competing zero or sufficiently separated shifts; stability within 5 s when the half-window changes from 16 s to 12 or 20 s, with the same correlation sign; and reproducibility under an expanded $\pm50$ s search. Events failing any condition are discarded \cite{cattaldo2024delay}.
+
+\subsubsection{Results}
+
+Seven of 88 candidate event--gas pairs pass all checks. Table~\ref{tab:q2events} reports the accepted events, and Figure~\ref{fig:q2delay} shows one alignment example and the delay--flow scatter.
+
+\input{tables/t5}
+
+For CO$_2$, the medium-flow bin (4--6.5 m$^3$/s) contains one accepted event from Attachment~8 at 224.5 s, with a 17.0 s delay at 5.39 m$^3$/s. The high-flow bin ($\ge$6.5 m$^3$/s) contains one event from Attachment~5 at 168.5 s, with a 37.5 s delay at 10.64 m$^3$/s. No low-flow event survives. For CO, five events survive in Attachments~2, 6, 7, 8, and 10, with delays 17.0, 30.0, 15.5, 3.0, and 29.5 s. The median is 17.0 s and the range is 3.0--30.0 s.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{q2_delay.png}
+\caption{(a) Cross-correlation between lance-flow change and shifted flue-gas change for Attachment~8. (b) Accepted local delays against representative lance flow.}
+\label{fig:q2delay}
+\end{figure}
+
+\subsubsection{Interpretation of the Flow--Delay Relationship}
+
+The event-level evidence does not establish a simple inverse relationship between lance flow and delay. Within the medium-flow CO bin, delays range from 3.0 to 30.0 s although representative flows lie between 5.23 and 5.98 m$^3$/s. This suggests that reaction phase contributes substantially to local delay variation. The single high-flow CO$_2$ event has a longer delay than the medium-flow event and comes from a short, bright heat with a different reaction trajectory.
+
+A constrained summary is nevertheless useful for prediction design. If the two observed CO$_2$ flow-regime estimates are constrained to be non-increasing with flow, isotonic regression \cite{hastie2009} gives
+\begin{equation}
+\min_{\tau_1\ge\tau_2}\;\sum_{b=1}^2 n_b\left(\tau_b-\hat\tau_b\right)^2.
+\label{eq:isotonic}
+\end{equation}
+The resulting estimates are $\tau_1=\tau_2=27.25$ s. This is adopted as the nominal delay when a single number is needed, while horizons of 0, 10, 20, 30, and 40 s bracket the nominal estimate and observed range. Sensitivity analysis shows that the medium-flow CO delay changes from 17.0 s at a 5 s oxygen-anchor spacing to 23.25 s and 29.5 s at 4 s and 6 s. CO$_2$ estimates are more stable. The CO delay is therefore less robust, motivating multi-horizon prediction rather than a single delay-compensated model.

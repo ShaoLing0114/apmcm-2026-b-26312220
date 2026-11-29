@@ -1,0 +1,18 @@
+\begin{abstract}
+\begin{center}
+{\large\bfseries Dual-Modal Temporal Fusion for Converter Steelmaking:\\[2pt]
+Continuous Spectral Reconstruction, Delay Identification, and Causal Flue-Gas Prediction}
+\end{center}
+\vspace{2pt}
+Converter steelmaking relies on two signals with different temporal characters: flame spectra at the converter mouth respond almost instantaneously, while flue-gas concentrations at the duct bend arrive after a transport delay. This paper develops a dual-modal fusion framework for the ten heats of the 2026 APMCM Problem~B data.
+
+For Question~1, a two-stage robust screen separates isolated spikes from genuine emission lines and saturation, and a local quadratic surface reconstructs the spectrum between measured nodes. In paired leave-point-out tests with 5,000 hidden observations per heat, the mean absolute error falls from 2,080 to 1,245 W/cm$^2$ and the mean $R^2$ rises from 0.783 to 0.920 relative to bilinear interpolation. Continuous three-dimensional fields are generated for all ten heats.
+
+For Question~2, six process signals are reconstructed with shape-preserving PCHIP. Integrated lance flow agrees with the reconstructed oxygen increment within $10^{-8}$ m$^3$. CO$_2$ yield per 100 m$^3$ oxygen decreases from 409.8 to 249.9 m$^3$, while CO yield rises from 25.1 to 877.4 m$^3$. Seven of 88 candidate event--gas pairs pass the checks. CO$_2$ delays are 17.0 s at 5.39 m$^3$/s and 37.5 s at 10.64 m$^3$/s; the medium-flow CO median is 17.0 s. The constrained nominal delay is 27.25 s. These sparse observations do not establish a unique physical flow--delay law.
+
+For Question~3, the predictor combines 51 causal features, a time-spline baseline and kernel ridge regression. Under ten-heat leave-one-heat-out validation, the 20 s MAEs are 2.02 m$^3$/s for CO$_2$ and 6.12 m$^3$/s for CO ($R^2$ 0.576 and 0.760), 22.8\% and 3.8\% lower than the time-only baseline. At 40 s, MAEs are 2.23 and 6.76 m$^3$/s. Pooled training outperforms per-heat ensembles. Uniform and similarity-weighted selection have similar mean errors, while Heat 1 has the largest 20 s errors.
+
+The results show that flame spectra contain heat-specific information beyond elapsed time and can predict delayed gas signals at lead times comparable to the measured transport delay.
+
+\keywords{Converter steelmaking\quad Dual-modal fusion\quad Spectral field\quad Causal prediction}
+\end{abstract}

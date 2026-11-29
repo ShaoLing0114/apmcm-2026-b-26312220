@@ -1,0 +1,169 @@
+\section{Question 3: Causal Prediction of Delayed Flue-Gas Signals}
+\label{sec:q3}
+
+\subsection{Problem Formulation}
+
+At prediction time $t$, the model receives the current flame spectrum, preceding spectral observations, and elapsed process time. It predicts CO$_2$ and CO flow at $t+\tau$ for $\tau\in\{0,10,20,30,40\}$ s. The horizon is forecast lead time, not physical transport delay. A 20 s horizon means predicting the analyser's future reading 20 s before it becomes available.
+
+Formally,
+\begin{equation}
+\hat y_g(t+\tau)=f_{g,\tau}\left(\mathbf{x}_t\right),
+\qquad
+\mathbf{x}_t=\Phi\left(I_{0:t},t\right).
+\label{eq:q3map}
+\end{equation}
+The feature function uses only frames timestamped no later than $t$. Training labels are reconstructed gas signals from Question~2. The test heat is excluded from feature construction, model selection, and output smoothing.
+
+\subsection{Causal Spectral Feature Construction}
+
+\subsubsection{Band Integration}
+
+The common wavelength interval 341--1,023 nm is divided into 16 equal bands. Band-average intensity is
+\begin{equation}
+b_k(t)=\frac{1}{\lambda_{k+1}-\lambda_k}\int_{\lambda_k}^{\lambda_{k+1}}I(t,\lambda)\,\mathrm{d}\lambda,
+\qquad k=1,\dots,16.
+\label{eq:bandint}
+\end{equation}
+Piecewise-linear integration is applied to the current frame. The logarithmic intensity is $z_k(t)=\log(1+b_k(t))$. The base feature block contains 16 log intensities, 16 band shares, log total intensity, and saturated-pixel fraction: 34 features.
+
+\subsubsection{Multi-Scale Memory and Cumulative Dose}
+
+Two exponential moving averages capture different timescales:
+\begin{equation}
+e_k^{T}(t)=\alpha_Tz_k(t)+(1-\alpha_T)e_k^{T}(t-0.5),
+\qquad
+\alpha_T=\frac{0.5}{0.5+T}.
+\label{eq:ewma}
+\end{equation}
+$T=10$ s is used for the 16 bands and two global features; $T=30$ s is used for the 16 bands. A cumulative spectral dose is also defined:
+\begin{equation}
+d_k(t)=\frac{0.5}{500}\sum_{s\le t}z_k(s).
+\label{eq:dose}
+\end{equation}
+The final feature vector is $\mathbf{x}_t=[t,\mathbf{e}^{10}_t,\mathbf{e}^{30}_t,\mathbf{d}_t]\in\mathbb{R}^{51}$. The 10 s block has 18 elements, the 30 s block has 16, and cumulative dose has 16.
+
+\subsubsection{Causality Verification}
+
+At each execution, features for the first 100 frames are recomputed from a truncated input and must be identical to the full-recording features. Then all later-frame intensities are multiplied by 1.4; the first 100 features must remain unchanged. Both checks pass for all ten heats, ruling out centred moving averages or global normalisation that peeks into the future.
+
+\subsection{Prediction Model}
+
+\subsubsection{Time-Spline Baseline}
+
+A cubic B-spline basis with 10 knots captures the smooth average gas trajectory:
+\begin{equation}
+B(t)=\sum_{m=1}^{12}\theta_m\phi_m(t),
+\qquad
+\hat{\boldsymbol\theta}
+=
+\arg\min_{\boldsymbol\theta}
+\left\{
+\sum_{i}\sum_{t}\left[y_i(t)-B(t)\right]^2+\alpha_B\|\boldsymbol\theta\|_2^2
+\right\}.
+\label{eq:baseline}
+\end{equation}
+The ridge penalty is $\alpha_B=10$ \cite{deboor2001}. The baseline captures the average trajectory but not heat-specific deviations.
+
+\subsubsection{Nystr\"om Kernel Ridge Regression}
+
+Training-fold standardisation is applied to the 51 features. A Gaussian kernel is then used:
+\begin{equation}
+k(\mathbf{x},\mathbf{x}')=\exp\left(-\gamma\|\mathbf{x}-\mathbf{x}'\|_2^2\right),
+\qquad \gamma=0.02.
+\label{eq:rbf}
+\end{equation}
+A Nystr\"om approximation \cite{williams2001} with 160 landmarks produces a 160-dimensional feature map $\mathbf{z}(\mathbf{x})$. The model is trained either directly on gas flow or on residuals from $B(t)$:
+\begin{equation}
+\hat y(t)=
+\begin{cases}
+\mathbf{w}^\top\mathbf{z}(\mathbf{x}_t), & \text{direct},\\[2pt]
+B(t)+\mathbf{w}^\top\mathbf{z}(\mathbf{x}_t), & \text{residual},
+\end{cases}
+\qquad
+\mathbf{w}=\left(\mathbf{Z}^\top\mathbf{Z}+\alpha\mathbf{I}\right)^{-1}\mathbf{Z}^\top\mathbf{r}.
+\label{eq:kernelridge}
+\end{equation}
+Residual mode learns heat-specific deviations; direct mode is retained when the test heat lies outside the training brightness range. $\alpha$ is selected from $\{0.1,1,10\}$.
+
+\subsubsection{Output Smoothing}
+
+A causal exponential filter reduces prediction jitter:
+\begin{equation}
+\hat y_{\mathrm{out}}(t)=\alpha_\tau\hat y(t)+(1-\alpha_\tau)\hat y_{\mathrm{out}}(t-0.5),
+\qquad
+\alpha_\tau=\frac{0.5}{0.5+\tau_{\mathrm{out}}}.
+\label{eq:outsmooth}
+\end{equation}
+The smoothing constant is selected from $\tau_{\mathrm{out}}\in\{0,2,4\}$ s. Two structures, three ridge penalties, and three smoothing constants yield 18 candidates per gas. The implementation uses NumPy \cite{harris2020}, SciPy \cite{virtanen2020}, and scikit-learn \cite{pedregosa2011}.
+
+\subsection{Similarity-Weighted Model Selection}
+
+\subsubsection{Motivation}
+
+A single hyperparameter configuration may not suit all heats. Attachment~5 is short and bright, with initial log total intensity 12.06, whereas Attachments~2--4 start near 10.0--10.2. Pooled loss may therefore favour brighter or longer heats. Inner-loop losses are weighted according to spectral similarity between validation and test heats.
+
+\subsubsection{Heat Signatures and Weights}
+
+Each heat signature is calculated from its first 20 frames:
+\begin{equation}
+\mathbf{s}=\left[\bar z,\;\bar z_1-\bar z,\;\dots,\;\bar z_{16}-\bar z\right],
+\qquad
+\bar z=\frac1{16}\sum_{k=1}^{16}\bar z_k.
+\label{eq:signature}
+\end{equation}
+The first component measures brightness; the remaining components describe relative spectral shape. Brightness and shape are scaled separately. The squared distance $d_i=\|\tilde{\mathbf{s}}_i-\tilde{\mathbf{s}}_*\|_2^2$ gives a similarity kernel
+\begin{equation}
+\kappa_i=\exp\left[-\frac{d_i}{2(0.75h)^2}\right],
+\label{eq:kappa}
+\end{equation}
+where $h$ is the median pairwise training distance. The final weight is
+\begin{equation}
+w_i=\frac{1}{2n}+\frac12\frac{\kappa_i}{\sum_j\kappa_j}.
+\label{eq:weights}
+\end{equation}
+The uniform term prevents any heat from being excluded; the similarity term emphasises comparable heats. Effective contributing heat count is 6.0--8.5. The test signature uses only its first 20 frames, available at prediction time.
+
+\subsubsection{Inner-Loop Selection}
+
+For each outer fold, remaining heats enter an inner leave-one-heat-out loop. Each validation heat yields an NRMSE for each of 18 candidates, averaged over five horizons. Similarity-weighted losses select a configuration independently for each gas. Across all folds, 396 inner scores and 22 selections are produced; 21 selections use residual mode and one uses direct mode.
+
+\subsection{Validation Protocol}
+
+Outer validation holds out each of the ten labelled heats in turn. The remaining nine heats enter an inner leave-one-heat-out loop with eight training heats per inner split. The held-out heat never enters fitting, scaling or label-based selection. Scoring uses $t\le T_{\mathrm{end}}-40$ s for every horizon; macro averages weight each heat equally. The final deployment model is fitted separately using all ten heats.
+
+\subsection{Prediction Results}
+
+\subsubsection{Accuracy Across Horizons}
+
+Under ten-heat leave-one-heat-out validation, the 20 s MAEs are 2.02 m$^3$/s for CO$_2$ and 6.12 m$^3$/s for CO ($R^2$ 0.576 and 0.760), 22.8\% and 3.8\% lower than the time-only baseline. At 40 s, MAEs are 2.23 and 6.76 m$^3$/s. Pooled training outperforms per-heat ensembles. Uniform and similarity-weighted selection have similar mean errors, while Heat 1 has the largest 20 s errors.
+
+\input{tables/t7}
+
+\subsubsection{Ablation and Baseline Comparisons}
+
+The time-only baseline has 20 s MAEs 2.62 and 6.37 m$^3$/s. Uniform selection gives 2.02 and 6.09. The similarity-selected model gives 2.02 and 6.12. Uniform selection has slightly lower MAE for both gases at 20 s. All alternatives use the same outer splits.
+
+\input{tables/t8}
+
+The stage-residual comparator was refitted on the same ten-heat splits, yielding MAEs 2.04 and 6.13 m$^3$/s. Without output smoothing the main model yields 2.05 and 6.17. The three regression variants have similar mean errors.
+
+\subsubsection{Individual Heat Performance}
+
+Heat 1 has 20 s MAEs 5.01 and 13.17 m$^3$/s, with $R^2$ -0.580 and 0.407. Its negative CO$_2$ $R^2$ indicates poor generalisation. The time-only baseline performs better on this heat. The Heat 1 test fold uses the other nine heats for training. Its restored labels provide the test reference and enter training in the other folds.
+
+Figure~\ref{fig:q3pred} shows predictions for Heats 1 and 8 over the common scoring window, including the early period.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{q3_predictions.png}
+\caption{Twenty-second-ahead predictions for Attachments~1 and 8. Black is the measured signal, colour is the proposed prediction, and the dashed grey line is the time-only baseline.}
+\label{fig:q3pred}
+\end{figure}
+
+\subsubsection{Model Combination Strategies}
+
+At 20 s, pooled training yields MAEs 2.02 and 6.09 m$^3$/s. The nine-model per-heat ensemble yields 4.00 and 15.80; similarity-weighted ensembling gives 3.98 and 15.12. Group transfer yields 4.48 and 16.72. Pooling remains preferable to the tested ensemble and transfer alternatives.
+
+\subsection{Discussion}
+
+On the ten-heat average, spectral prediction improves 20 s MAE relative to elapsed time alone by 22.8\% for CO$_2$ and 3.8\% for CO. The time-only baseline performs better on Heat 1 and has slightly lower mean CO error at 40 s. Forecast horizons specify the lead time for future analyser readings. The 27.25 s estimate summarises the physical-delay evidence.

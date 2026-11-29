@@ -1,0 +1,15 @@
+\section{Assumptions and Notation}
+\label{sec:assume}
+
+The models rest on six assumptions, each with a defined scope and potential failure mode.
+
+\begin{description}[leftmargin=2.6em,style=nextline,itemsep=3pt]
+\item[A1 (Instantaneous flame response).] The spectrum at time $t$ reflects the bath and reaction state at $t$; optical propagation delay is negligible relative to 0.5 s. This may fail if slag or dust blocks the field of view.
+\item[A2 (Delayed, smoothed gas response).] The gas signal at $t$ represents a smoothed response to the reaction state at $t-\tau(t)$. The delay is approximately constant within an estimation window, and analyser response is faster than transport.
+\item[A3 (Smoothness between samples).] Spectra and gas signals vary smoothly on scales larger than 0.5 s, except for isolated spikes.
+\item[A4 (Sparse outliers and censored saturation).] Isolated unsupported outliers can be replaced by local medians; 65,535 is a censored bright value and is retained and flagged.
+\item[A5 (Shared reaction mechanism).] The ten heats share an overall reaction mechanism. Differences in brightness, shape, and length are treated as domain shift and handled by pooled training and similarity weighting.
+\item[A6 (Causality).] At time $t$, only observations timestamped no later than $t$ are available. No future frame, future gas reading, or test-heat label enters feature construction, tuning, or prediction.
+\end{description}
+
+The principal symbols are listed in Table~\ref{tab:notation} in Appendix~C and defined where first used.

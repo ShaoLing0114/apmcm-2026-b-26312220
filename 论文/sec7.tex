@@ -1,0 +1,30 @@
+\section{Overall Model Evaluation}
+\label{sec:eval}
+
+\subsection{Strengths}
+
+The framework is modular: screening distinguishes spikes, genuine lines, and saturation; reconstruction reduces noise; delay analysis reports only events meeting explicit checks; and prediction uses causal features. Validation is heat-wise, avoiding frame-level leakage. Prefix and future-perturbation tests pass for all ten heats. The model uses 51 features and a 160-component Nystr\"om representation.
+
+\subsection{Weaknesses and Limitations}
+
+\textbf{Limited sample size.} The evaluation uses ten labelled heats. Heat-level results identify the contribution of each heat to the macro average.
+
+\textbf{Sparse delay evidence.} Seven of 88 event--gas pairs pass the checks. Each CO$_2$ flow regime contains one accepted event. The 27.25 s estimate is therefore a constrained summary of these events. Controlled lance-flow experiments would provide additional delay observations.
+
+\textbf{Spectral smoothing bias.} The local quadratic surface attenuates narrow lines and reduces saturated peaks. Leave-point-out validation assesses measured nodes but not unresolved line-shape preservation.
+
+\textbf{Operating-condition coverage.} Independent heats spanning different lance practices, instrument gains and gas pathways are needed to evaluate performance across operating conditions.
+
+\subsection{Sensitivity Analysis}
+
+For Question~1, the 150 W/cm$^2$ absolute threshold and 0.35 relative threshold are deliberately conservative. A six-MAD criterion limits false removal. A $5\times5$ local window balances curvature estimation and line preservation; a preliminary linear-fit comparison raises Attachment~1 MAE from 565 to 738 W/cm$^2$.
+
+For Question~2, the CO medium-flow median changes from 23.25 s to 17.0 s to 29.5 s when oxygen-anchor spacing changes from 4 s to 5 s to 6 s. Medium-flow CO$_2$ remains between 17.0 and 17.5 s. High-flow CO$_2$ remains 37.5 s when detected.
+
+For Question~3, all horizons and baselines are re-evaluated on ten heats. Similarity-weighted selection does not consistently improve uniform selection; Heat 1 has negative CO$_2$ $R^2$. Use independent heats to develop and evaluate improvements for high-error cases.
+
+\subsection{Deployment Considerations}
+
+At each 0.5 s interval, the spectrometer records 2,047 intensities. Feature extraction updates moving averages, cumulative spectral dose, saturation fraction, and elapsed time. The kernel model then predicts CO$_2$ and CO flow at the selected horizon. An alert layer can compare predictions with the latest analyser readings and flag out-of-range brightness or gas levels.
+
+Use the model to estimate gas flow between analyser measurements. Evaluate this application in plant trials with the analyser as the reference, and recalibrate after changes in lance practice, spectrometer gain or gas transport.

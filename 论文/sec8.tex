@@ -1,0 +1,89 @@
+\section{Conclusions}
+\label{sec:concl}
+
+This paper develops an integrated dual-modal framework for the ten converter heats in the 2026 APMCM Problem~B dataset. The three problem components are addressed through interconnected models under a consistent validation principle: no heat or individual frame contributes information to both training and testing.
+
+For Question~1, the two-stage screen replaces five isolated spikes and flags 14,805 saturated observations without modifying them. The local quadratic surface reduces mean MAE from 2,080 to 1,245 W/cm$^2$ and increases mean $R^2$ from 0.783 to 0.920 in paired leave-point-out validation. Continuous three-dimensional fields are generated for all ten heats.
+
+For Question~2, six process signals are reconstructed with shape-preserving PCHIP. Integrated lance flow agrees with the reconstructed oxygen increment within $10^{-8}$ m$^3$. CO$_2$ yield per 100 m$^3$ oxygen decreases from 409.8 to 249.9 m$^3$, while CO yield rises from 25.1 to 877.4 m$^3$. Seven of 88 candidate event--gas pairs pass the checks. CO$_2$ delays are 17.0 s at 5.39 m$^3$/s and 37.5 s at 10.64 m$^3$/s; the medium-flow CO median is 17.0 s. The constrained nominal delay is 27.25 s. These sparse observations do not establish a unique physical flow--delay law.
+
+For Question~3, the predictor combines 51 causal features, a time-spline baseline and kernel ridge regression. Under ten-heat leave-one-heat-out validation, the 20 s MAEs are 2.02 m$^3$/s for CO$_2$ and 6.12 m$^3$/s for CO ($R^2$ 0.576 and 0.760), 22.8\% and 3.8\% lower than the time-only baseline. At 40 s, MAEs are 2.23 and 6.76 m$^3$/s. Pooled training outperforms per-heat ensembles. Uniform and similarity-weighted selection have similar mean errors, while Heat 1 has the largest 20 s errors.
+
+The results show that flame spectra contain heat-specific information beyond elapsed time and can support prediction of delayed gas signals at lead times comparable to the estimated transport delay. The framework offers a promising supplementary soft sensor for real-time monitoring and reduced dependence on continuous physical sampling.
+
+The principal limitations are the small number of heats, sparse delay evidence, attenuation of narrow spectral lines, and the empirical nature of the kernel predictor. Future work should include controlled lance-flow experiments, improved line-shape or radiative-transfer reconstruction, and plant trials comparing the soft sensor with the physical analyser over several weeks.
+
+\begin{thebibliography}{99}\footnotesize
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+
+\bibitem{worldsteel2024}
+World Steel Association, Steel Statistical Yearbook 2024[M], Brussels: World Steel Association, 2024, pp. 1--120.
+
+\bibitem{turkdogan1996}
+E. T. Turkdogan, Fundamentals of Steelmaking[M], London: Institute of Materials, 1996, pp. 1--350.
+
+\bibitem{jalkanen2014}
+H. Jalkanen, Converter steelmaking, in Treatise on Process Metallurgy, Volume 3: Industrial Processes[M], Oxford: Elsevier, 2014, pp. 223--270.
+
+\bibitem{apmcm2026}
+APMCM Committee, 2026 APMCM Problem B: Dual-modal temporal information fusion modeling for converter steelmaking process[EB/OL], http://www.apmcm.org, 2026-11-26.
+
+\bibitem{fritsch1980}
+F. N. Fritsch, R. E. Carlson, Monotone piecewise cubic interpolation[J], SIAM Journal on Numerical Analysis, 1980, 17(2), pp. 238--246.
+
+\bibitem{savitzky1964}
+A. Savitzky, M. J. E. Golay, Smoothing and differentiation of data by simplified least squares procedures[J], Analytical Chemistry, 1964, 36(8), pp. 1627--1639.
+
+\bibitem{rousseeuw1993}
+P. J. Rousseeuw, C. Croux, Alternatives to the median absolute deviation[J], Journal of the American Statistical Association, 1993, 88(424), pp. 1273--1283.
+
+\bibitem{williams2001}
+C. K. I. Williams, M. Seeger, Using the Nystr\"om method to speed up kernel machines, in Advances in Neural Information Processing Systems 13[M], Cambridge: MIT Press, 2001, pp. 682--688.
+
+\bibitem{hastie2009}
+T. Hastie, R. Tibshirani, J. Friedman, The Elements of Statistical Learning: Data Mining, Inference, and Prediction[M], 2nd ed., New York: Springer, 2009, pp. 1--745.
+
+\bibitem{deboor2001}
+C. de Boor, A Practical Guide to Splines[M], Revised ed., New York: Springer, 2001, pp. 1--346.
+
+\bibitem{virtanen2020}
+P. Virtanen, R. Gommers, T. E. Oliphant, et al., SciPy 1.0: fundamental algorithms for scientific computing in Python[J], Nature Methods, 2020, 17, pp. 261--272.
+
+\bibitem{pedregosa2011}
+F. Pedregosa, G. Varoquaux, A. Gramfort, et al., Scikit-learn: machine learning in Python[J], Journal of Machine Learning Research, 2011, 12, pp. 2825--2830.
+
+\bibitem{harris2020}
+C. R. Harris, K. J. Millman, S. J. van der Walt, et al., Array programming with NumPy[J], Nature, 2020, 585, pp. 357--362.
+
+\bibitem{rasmussen2006}
+C. E. Rasmussen, C. K. I. Williams, Gaussian Processes for Machine Learning[M], Cambridge: MIT Press, 2006, pp. 1--248.
+
+\bibitem{an2026bof}
+J. An, Y. Tan, Y.-C. Zhao, et al., A physics-aware and interpretable framework for predicting cumulative decarburization in basic oxygen furnace (BOF) steelmaking[J], Applied Sciences, 2026, 16(6), 3059.
+
+\bibitem{garcia2010robust}
+D. Garcia, Robust smoothing of gridded data in one and higher dimensions with missing values[J], Computational Statistics \& Data Analysis, 2010, 54(4), pp. 1167--1178.
+
+\bibitem{qian2023metallurgical}
+Q. Qian, Q. Dong, J. Xu, et al., A metallurgical dynamics-based method for production state characterization and end-point time prediction of basic oxygen furnace steelmaking[J], Metals, 2023, 13(1), 2.
+
+\bibitem{xie2024attention}
+T.-Y. Xie, J.-G. Zhang, L.-J. Li, et al., Attention-based convolutional aggregation: an efficient model for off-gas profile forecasting and dynamic pre-control of BOF steelmaking[J], International Journal of Computational Intelligence Systems, 2024, 17(1), 312.
+
+\bibitem{wang2020review}
+Z. Wang, Q. Liu, H. Liu, S. Wei, A review of end-point carbon prediction for BOF steelmaking process[J], High Temperature Materials and Processes, 2020, 39(1), pp. 653--662.
+
+\bibitem{cattaldo2024delay}
+M. Cattaldo, A. Ferrer, I. M\aa ge, Variable time delay estimation in continuous industrial processes[J], Chemometrics and Intelligent Laboratory Systems, 2024, 246, 105082.
+
+\bibitem{zhao2024adaptive}
+J. Zhao, M. Yang, Z. Xu, et al., Adaptive soft sensor using stacking approximate kernel based BLS for batch processes[J], Scientific Reports, 2024, 14, 12817.
+
+\bibitem{schmid2022savitzky}
+M. Schmid, D. Rath, U. Diebold, Why and how Savitzky-Golay filters should be replaced[J], ACS Measurement Science Au, 2022, 2(2), pp. 185--196.
+
+\bibitem{kattenbelt2008dynamic}
+C. Kattenbelt, B. Roffel, Dynamic modeling of the main blow in basic oxygen steelmaking using measured step responses[J], Metallurgical and Materials Transactions B, 2008, 39(5), pp. 764--769.
+
+\end{thebibliography}
